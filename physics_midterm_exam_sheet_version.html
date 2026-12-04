@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Midterm Exam</title>
+<style>
+:root{--ink:#17241c;--soft:#5c6d63;--line:#d8e1db;--bg:#f4f6f4;--card:#fff;
+--brand:#1e5f7a;--brandd:#17485c;--amber:#d98e2b;--ok:#1e7a4d;--no:#b3261e;--okbg:#e8f4ed;--nobg:#fdeceb;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:104px;}
+header{background:var(--brand);color:#fff;padding:20px 18px 18px;}
+header h1{margin:0;font-size:1.35rem;}
+header p{margin:5px 0 0;opacity:.9;font-size:.92rem;}
+nav{position:sticky;top:0;z-index:30;background:var(--brandd);display:flex;gap:7px;overflow-x:auto;padding:9px 12px;}
+nav button{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:6px 13px;font-size:.8rem;cursor:pointer;white-space:nowrap;}
+nav button.done{background:var(--amber);color:#17241c;font-weight:600;}
+nav button .chip{margin-left:6px;opacity:.75;}
+main{max-width:860px;margin:0 auto;padding:16px 14px 0;}
+.sec h2{font-size:1.02rem;margin:22px 0 10px;color:var(--brandd);border-bottom:2px solid var(--line);padding-bottom:7px;}
+.sec h2 .rng{float:right;color:var(--soft);font-weight:400;font-size:.85rem;}
+.secnote{margin:-2px 0 11px;font-size:.88rem;color:var(--brandd);background:#e8f1f5;border-left:3px solid var(--brand);padding:7px 11px;border-radius:0 7px 7px 0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:11px;}
+.qn{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;}
+.stem{margin:0 0 11px;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opts.tf{flex-direction:row;}
+.opts.tf .opt{flex:1 1 0;}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;}
+.opt:hover{border-color:var(--brand);}
+.opt .ol{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--soft);}
+.opt.sel{border-color:var(--brand);background:#eaf2f6;}
+.opt.sel .ol{background:var(--brand);color:#fff;}
+.opt.ok{border-color:var(--ok);background:var(--okbg);}
+.opt.no{border-color:var(--no);background:var(--nobg);}
+.numwrap{display:flex;align-items:center;gap:9px;}
+.numwrap input{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:180px;}
+.numwrap input:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.unit{color:var(--soft);font-size:.92rem;}
+.tray{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px;margin-bottom:11px;}
+.trayempty{color:var(--soft);font-size:.85rem;padding:4px 6px;}
+.tile{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:inherit;font-size:.88rem;color:inherit;cursor:pointer;text-align:left;}
+.tile.pick{border-color:var(--amber);background:#fdf3e3;box-shadow:0 0 0 2px #f2dcb6;}
+.tile.ok{border-color:var(--ok);background:var(--okbg);}
+.tile.bad{border-color:var(--no);background:var(--nobg);}
+.srow{display:grid;grid-template-columns:34px minmax(120px,.8fr) minmax(170px,2fr);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);}
+.srow:first-child{border-top:0;}
+.snum{color:var(--soft);font-size:.85rem;}
+.ssrc{font-weight:600;font-size:.95rem;}
+.mslot{min-height:42px;border:1px dashed var(--line);border-radius:9px;background:var(--bg);display:flex;align-items:center;padding:4px;}
+.mslot.live{border-color:var(--amber);background:#fdf8ef;}
+.srow .reveal{grid-column:1/-1;}
+.reveal{display:none;font-size:.88rem;margin-top:8px;padding:9px 11px;border-radius:8px;line-height:1.45;}
+.reveal.on{display:block;}
+.reveal.good{background:var(--okbg);border-left:3px solid var(--ok);}
+.reveal.bad{background:var(--nobg);border-left:3px solid var(--no);}
+.card.ok{border-color:#b6ddc8;}.card.no{border-color:#f0c4c0;}.card.part{border-color:#f0d8ae;}
+#gradebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--brandd);padding:12px 14px;display:flex;gap:10px;align-items:center;}
+#gradebar input{flex:1 1 auto;font:inherit;padding:11px 13px;border:0;border-radius:9px;min-width:0;}
+#gradebtn{flex:0 0 auto;background:var(--amber);color:#2a1c06;border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;}
+#gradebar.locked{justify-content:center;color:#fff;font-weight:600;}
+#scorecard{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:4px 0 20px;}
+#scorecard.on{display:block;}
+#scorecard .big{font-size:2.3rem;font-weight:700;color:var(--brandd);line-height:1.1;}
+#scorecard .pct{color:var(--soft);margin-bottom:12px;}
+#scorecard table{width:100%;border-collapse:collapse;font-size:.92rem;}
+#scorecard td,#scorecard th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);}
+#scorecard td:last-child,#scorecard th:last-child{text-align:right;}
+#overlay{display:none;position:fixed;inset:0;background:rgba(14,26,20,.55);z-index:60;align-items:center;justify-content:center;padding:20px;}
+#overlay.on{display:flex;}
+#modalbox{background:#fff;border-radius:13px;padding:20px;max-width:420px;width:100%;}
+#modalbox h2{margin:0 0 8px;font-size:1.05rem;}
+#modalbox p{margin:0 0 15px;color:var(--soft);font-size:.93rem;}
+#modalbox .row{display:flex;gap:9px;justify-content:flex-end;}
+#modalbox button{font:inherit;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;}
+#gate{display:none;position:fixed;inset:0;background:var(--brandd);z-index:80;align-items:center;justify-content:center;padding:20px;}
+#gate.on{display:flex;}
+#gatebox{background:#fff;border-radius:14px;padding:24px;max-width:400px;width:100%;}
+#gatebox h2{margin:0 0 6px;font-size:1.2rem;color:var(--brandd);}
+#gatebox p{margin:0 0 14px;color:var(--soft);font-size:.93rem;}
+#gatebox input{display:block;width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px;}
+#gerr{color:var(--no);font-size:.9rem;min-height:1.3em;margin-bottom:8px;}
+#gstart{width:100%;background:var(--amber);color:#2a1c06;border:0;border-radius:9px;padding:12px;font:inherit;font-weight:700;cursor:pointer;}
+.sent{margin:12px 0 0;color:var(--ok);font-weight:600;}
+#gradebtn:disabled{opacity:.6;cursor:default;}
+#gstart:disabled{opacity:.5;cursor:default;}
+.readas{font-size:.84rem;color:var(--soft);min-height:1.25em;margin-top:5px;}
+.readas.bad{color:var(--no);font-weight:600;}
+#gconn{font-size:.86rem;margin-top:11px;color:var(--soft);min-height:1.3em;}
+#gconn.good{color:var(--ok);font-weight:600;}
+#gconn.bad{color:var(--no);}
+#gconn button{font:inherit;font-size:.84rem;margin:6px 6px 0 0;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;}
+#mgo{background:var(--bg);color:var(--ink);}
+#many{background:var(--amber);color:#2a1c06;font-weight:700;}
+@media (max-width:560px){.srow{grid-template-columns:28px 1fr;}.srow .mslot{grid-column:1/-1;}}
+.figbox{background:#fff;border:1px solid #cfd6dc;border-radius:10px;padding:8px;margin:8px 0 12px;text-align:center;}
+.figbox svg{max-width:100%;height:auto;}
+#ghon{display:flex;gap:9px;align-items:center;font-size:.93rem;margin:2px 0 12px;cursor:pointer;}
+#ghon input{width:18px;height:18px;margin:0;}
+#essay{display:block;width:100%;min-height:260px;font:inherit;line-height:1.5;padding:11px 13px;border:1px solid var(--line);border-radius:9px;resize:vertical;}
+#essay:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.exlead{margin:0 0 6px;font-size:.92rem;color:var(--soft);}
+.ex{margin:0 0 13px;padding:9px 13px;border-left:3px solid var(--line);background:var(--bg);font-size:.9rem;font-style:italic;color:var(--soft);}
+.honnote{margin:12px 0 0;padding:10px 12px;background:#fdf3e3;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;font-size:.93rem;}
+#eqbtn{flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:9px;padding:12px 13px;font:inherit;font-size:.9rem;cursor:pointer;}
+#eqpanel{display:none;position:fixed;left:0;right:0;bottom:66px;z-index:39;background:#fffbe9;border-top:2px solid var(--amber);padding:10px 16px 12px;font-size:.92rem;max-height:46vh;overflow:auto;box-shadow:0 -6px 18px rgba(0,0,0,.12);}
+#eqpanel.on{display:block;}
+#eqpanel p{margin:0 0 4px;}
+.essayback{margin:12px 0 0;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font-size:.95rem;}
+#essayprint{white-space:pre-wrap;margin-top:6px;line-height:1.5;}
+#printbtn{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;}
+@media print{nav,#gradebar,#gate,#overlay,.sec,#eqpanel,#printbtn{display:none!important;}body{background:#fff;padding:0;}#scorecard{border:0;}}
+</style></head>
+<body>
+<div id="gate" class="on"><div id="gatebox"><h2>Physics Midterm Exam</h2><p>Type your first and last name and the test password to begin.</p><input id="gname" placeholder="First and last name" autocomplete="off"><input id="gpass" type="password" placeholder="Password" autocomplete="off"><label id="ghon"><input type="checkbox" id="ghonors"> I am an honors student</label><div id="gerr"></div><button id="gstart" disabled>START</button><div id="gconn"></div></div></div>
+<header><h1>Physics Midterm Exam</h1><p>Answer everything, then press TURN IN. You get one try. The Equations button at the bottom shows the equation sheet. Use g = 10 m/s².</p></header>
+<nav id="nav"></nav>
+<main><div id="scorecard"></div>
+<section class="sec" id="sec0"><h2>Matching <span class="rng">1–10</span></h2><div class="card" id="q0_0">
+  <div class="qn">Questions 1–10</div>
+  <p class="stem">Match each term to its meaning.</p>
+  <div class="tray" id="tray0_0"><span class="trayempty">all placed</span><button type="button" class="tile" id="tile0_0_0" data-k="0_0" data-i="0">energy an object has because of its height</button><button type="button" class="tile" id="tile0_0_1" data-k="0_0" data-i="1">an object’s resistance to a change in its motion</button><button type="button" class="tile" id="tile0_0_2" data-k="0_0" data-i="2">a force that opposes sliding between two surfaces</button><button type="button" class="tile" id="tile0_0_3" data-k="0_0" data-i="3">energy an object has because it is moving</button><button type="button" class="tile" id="tile0_0_4" data-k="0_0" data-i="4">speed in a stated direction</button><button type="button" class="tile" id="tile0_0_5" data-k="0_0" data-i="5">how quickly velocity changes</button><button type="button" class="tile" id="tile0_0_6" data-k="0_0" data-i="6">a collision in which no kinetic energy is lost</button><button type="button" class="tile" id="tile0_0_7" data-k="0_0" data-i="7">a testable explanation, written as IF / THEN / BECAUSE</button><button type="button" class="tile" id="tile0_0_8" data-k="0_0" data-i="8">the force of gravity on an object</button><button type="button" class="tile" id="tile0_0_9" data-k="0_0" data-i="9">mass times velocity</button></div>
+  <div class="slots"><div class="srow"><div class="snum">1.</div><div class="ssrc">Hypothesis</div><div class="mslot" id="slot0_0_0" data-k="0_0" data-i="0"></div><div class="reveal" id="rv0_0_0"></div></div><div class="srow"><div class="snum">2.</div><div class="ssrc">Velocity</div><div class="mslot" id="slot0_0_1" data-k="0_0" data-i="1"></div><div class="reveal" id="rv0_0_1"></div></div><div class="srow"><div class="snum">3.</div><div class="ssrc">Acceleration</div><div class="mslot" id="slot0_0_2" data-k="0_0" data-i="2"></div><div class="reveal" id="rv0_0_2"></div></div><div class="srow"><div class="snum">4.</div><div class="ssrc">Inertia</div><div class="mslot" id="slot0_0_3" data-k="0_0" data-i="3"></div><div class="reveal" id="rv0_0_3"></div></div><div class="srow"><div class="snum">5.</div><div class="ssrc">Weight</div><div class="mslot" id="slot0_0_4" data-k="0_0" data-i="4"></div><div class="reveal" id="rv0_0_4"></div></div><div class="srow"><div class="snum">6.</div><div class="ssrc">Friction</div><div class="mslot" id="slot0_0_5" data-k="0_0" data-i="5"></div><div class="reveal" id="rv0_0_5"></div></div><div class="srow"><div class="snum">7.</div><div class="ssrc">Kinetic energy</div><div class="mslot" id="slot0_0_6" data-k="0_0" data-i="6"></div><div class="reveal" id="rv0_0_6"></div></div><div class="srow"><div class="snum">8.</div><div class="ssrc">Gravitational potential energy</div><div class="mslot" id="slot0_0_7" data-k="0_0" data-i="7"></div><div class="reveal" id="rv0_0_7"></div></div><div class="srow"><div class="snum">9.</div><div class="ssrc">Momentum</div><div class="mslot" id="slot0_0_8" data-k="0_0" data-i="8"></div><div class="reveal" id="rv0_0_8"></div></div><div class="srow"><div class="snum">10.</div><div class="ssrc">Elastic collision</div><div class="mslot" id="slot0_0_9" data-k="0_0" data-i="9"></div><div class="reveal" id="rv0_0_9"></div></div></div>
+</div></section>
+<section class="sec" id="sec1"><h2>Multiple Choice <span class="rng">11–40</span></h2><div class="card" id="q1_0">
+  <div class="qn">Question 11</div>
+  <p class="stem">The main purpose of the scientific method is to</p>
+  <div class="opts"><button type="button" class="opt" id="o1_0_0" data-k="1_0" data-i="0"><span class="ol">a</span><span>remove bias from the findings</span></button><button type="button" class="opt" id="o1_0_1" data-k="1_0" data-i="1"><span class="ol">b</span><span>make experiments succeed</span></button><button type="button" class="opt" id="o1_0_2" data-k="1_0" data-i="2"><span class="ol">c</span><span>replace older ideas</span></button><button type="button" class="opt" id="o1_0_3" data-k="1_0" data-i="3"><span class="ol">d</span><span>make science look organized</span></button></div>
+  <div class="reveal" id="rv1_0"></div>
+</div><div class="card" id="q1_1">
+  <div class="qn">Question 12</div>
+  <p class="stem">Democritus is remembered for the idea of atomos, which means</p>
+  <div class="opts"><button type="button" class="opt" id="o1_1_0" data-k="1_1" data-i="0"><span class="ol">a</span><span>the center of the universe</span></button><button type="button" class="opt" id="o1_1_1" data-k="1_1" data-i="1"><span class="ol">b</span><span>a testable explanation</span></button><button type="button" class="opt" id="o1_1_2" data-k="1_1" data-i="2"><span class="ol">c</span><span>the energy of motion</span></button><button type="button" class="opt" id="o1_1_3" data-k="1_1" data-i="3"><span class="ol">d</span><span>the smallest piece of matter, which cannot be divided</span></button></div>
+  <div class="reveal" id="rv1_1"></div>
+</div><div class="card" id="q1_2">
+  <div class="qn">Question 13</div>
+  <p class="stem">Why did the printing press matter for science?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_2_0" data-k="1_2" data-i="0"><span class="ol">a</span><span>it made experiments more accurate</span></button><button type="button" class="opt" id="o1_2_1" data-k="1_2" data-i="1"><span class="ol">b</span><span>information could spread without you and last as long as the book</span></button><button type="button" class="opt" id="o1_2_2" data-k="1_2" data-i="2"><span class="ol">c</span><span>it ended the Crusades</span></button><button type="button" class="opt" id="o1_2_3" data-k="1_2" data-i="3"><span class="ol">d</span><span>it let kings control inventions</span></button></div>
+  <div class="reveal" id="rv1_2"></div>
+</div><div class="card" id="q1_3">
+  <div class="qn">Question 14</div>
+  <p class="stem">The old “basket of understanding” way of thinking was especially good at</p>
+  <div class="opts"><button type="button" class="opt" id="o1_3_0" data-k="1_3" data-i="0"><span class="ol">a</span><span>removing bias from experiments</span></button><button type="button" class="opt" id="o1_3_1" data-k="1_3" data-i="1"><span class="ol">b</span><span>measuring things precisely</span></button><button type="button" class="opt" id="o1_3_2" data-k="1_3" data-i="2"><span class="ol">c</span><span>relating many pieces of information into one coherent worldview</span></button><button type="button" class="opt" id="o1_3_3" data-k="1_3" data-i="3"><span class="ol">d</span><span>sharing findings with people who disagreed</span></button></div>
+  <div class="reveal" id="rv1_3"></div>
+</div><div class="card" id="q1_4">
+  <div class="qn">Question 15</div>
+  <p class="stem">In an experiment, the variable the scientist changes on purpose is the</p>
+  <div class="opts"><button type="button" class="opt" id="o1_4_0" data-k="1_4" data-i="0"><span class="ol">a</span><span>independent variable</span></button><button type="button" class="opt" id="o1_4_1" data-k="1_4" data-i="1"><span class="ol">b</span><span>dependent variable</span></button><button type="button" class="opt" id="o1_4_2" data-k="1_4" data-i="2"><span class="ol">c</span><span>control</span></button><button type="button" class="opt" id="o1_4_3" data-k="1_4" data-i="3"><span class="ol">d</span><span>constant</span></button></div>
+  <div class="reveal" id="rv1_4"></div>
+</div><div class="card" id="q1_5">
+  <div class="qn">Question 16</div>
+  <p class="stem">A gardener tests fertilizer on plant growth. One plant gets no fertilizer at all. That plant is the</p>
+  <div class="opts"><button type="button" class="opt" id="o1_5_0" data-k="1_5" data-i="0"><span class="ol">a</span><span>control</span></button><button type="button" class="opt" id="o1_5_1" data-k="1_5" data-i="1"><span class="ol">b</span><span>independent variable</span></button><button type="button" class="opt" id="o1_5_2" data-k="1_5" data-i="2"><span class="ol">c</span><span>dependent variable</span></button><button type="button" class="opt" id="o1_5_3" data-k="1_5" data-i="3"><span class="ol">d</span><span>hypothesis</span></button></div>
+  <div class="reveal" id="rv1_5"></div>
+</div><div class="card" id="q1_6">
+  <div class="qn">Question 17</div>
+  <p class="stem">What is the mean of 1, 4, 4, 7 and 9?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_6_0" data-k="1_6" data-i="0"><span class="ol">a</span><span>4</span></button><button type="button" class="opt" id="o1_6_1" data-k="1_6" data-i="1"><span class="ol">b</span><span>5</span></button><button type="button" class="opt" id="o1_6_2" data-k="1_6" data-i="2"><span class="ol">c</span><span>7</span></button><button type="button" class="opt" id="o1_6_3" data-k="1_6" data-i="3"><span class="ol">d</span><span>8</span></button></div>
+  <div class="reveal" id="rv1_6"></div>
+</div><div class="card" id="q1_7">
+  <div class="qn">Question 18</div>
+  <p class="stem">In Ptolemy’s model, what sat still at the center?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_7_0" data-k="1_7" data-i="0"><span class="ol">a</span><span>the Sun</span></button><button type="button" class="opt" id="o1_7_1" data-k="1_7" data-i="1"><span class="ol">b</span><span>the Moon</span></button><button type="button" class="opt" id="o1_7_2" data-k="1_7" data-i="2"><span class="ol">c</span><span>the Earth</span></button><button type="button" class="opt" id="o1_7_3" data-k="1_7" data-i="3"><span class="ol">d</span><span>Mars</span></button></div>
+  <div class="reveal" id="rv1_7"></div>
+</div><div class="card" id="q1_8">
+  <div class="qn">Question 19</div>
+  <p class="stem">Who proposed a Sun-centered model in which the planets still moved in circles?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_8_0" data-k="1_8" data-i="0"><span class="ol">a</span><span>Copernicus</span></button><button type="button" class="opt" id="o1_8_1" data-k="1_8" data-i="1"><span class="ol">b</span><span>Ptolemy</span></button><button type="button" class="opt" id="o1_8_2" data-k="1_8" data-i="2"><span class="ol">c</span><span>Kepler</span></button><button type="button" class="opt" id="o1_8_3" data-k="1_8" data-i="3"><span class="ol">d</span><span>Tycho Brahe</span></button></div>
+  <div class="reveal" id="rv1_8"></div>
+</div><div class="card" id="q1_9">
+  <div class="qn">Question 20</div>
+  <p class="stem">Kepler found that the orbits of the planets are</p>
+  <div class="opts"><button type="button" class="opt" id="o1_9_0" data-k="1_9" data-i="0"><span class="ol">a</span><span>perfect circles</span></button><button type="button" class="opt" id="o1_9_1" data-k="1_9" data-i="1"><span class="ol">b</span><span>ellipses</span></button><button type="button" class="opt" id="o1_9_2" data-k="1_9" data-i="2"><span class="ol">c</span><span>circles on epicycles</span></button><button type="button" class="opt" id="o1_9_3" data-k="1_9" data-i="3"><span class="ol">d</span><span>straight lines</span></button></div>
+  <div class="reveal" id="rv1_9"></div>
+</div><div class="card" id="q1_10">
+  <div class="qn">Question 21</div>
+  <p class="stem">Galileo saw four moons orbiting Jupiter. What did that show?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_10_0" data-k="1_10" data-i="0"><span class="ol">a</span><span>the Earth orbits the Sun</span></button><button type="button" class="opt" id="o1_10_1" data-k="1_10" data-i="1"><span class="ol">b</span><span>orbits are ellipses</span></button><button type="button" class="opt" id="o1_10_2" data-k="1_10" data-i="2"><span class="ol">c</span><span>the Moon is smooth</span></button><button type="button" class="opt" id="o1_10_3" data-k="1_10" data-i="3"><span class="ol">d</span><span>not everything orbits the Earth</span></button></div>
+  <div class="reveal" id="rv1_10"></div>
+</div><div class="card" id="q1_11">
+  <div class="qn">Question 22</div>
+  <p class="stem">Galileo saw Venus go through a full set of phases. What did that show?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_11_0" data-k="1_11" data-i="0"><span class="ol">a</span><span>Venus has moons</span></button><button type="button" class="opt" id="o1_11_1" data-k="1_11" data-i="1"><span class="ol">b</span><span>Venus orbits the Sun</span></button><button type="button" class="opt" id="o1_11_2" data-k="1_11" data-i="2"><span class="ol">c</span><span>the Earth is at the center</span></button><button type="button" class="opt" id="o1_11_3" data-k="1_11" data-i="3"><span class="ol">d</span><span>the heavens are perfect</span></button></div>
+  <div class="reveal" id="rv1_11"></div>
+</div><div class="card" id="q1_12">
+  <div class="qn">Question 23</div>
+  <p class="stem">Which observation finally gave direct proof that the Earth itself moves?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_12_0" data-k="1_12" data-i="0"><span class="ol">a</span><span>the moons of Jupiter</span></button><button type="button" class="opt" id="o1_12_1" data-k="1_12" data-i="1"><span class="ol">b</span><span>spots on the Sun</span></button><button type="button" class="opt" id="o1_12_2" data-k="1_12" data-i="2"><span class="ol">c</span><span>the tiny yearly shift of the stars (parallax), measured in 1838</span></button><button type="button" class="opt" id="o1_12_3" data-k="1_12" data-i="3"><span class="ol">d</span><span>craters on the Moon</span></button></div>
+  <div class="reveal" id="rv1_12"></div>
+</div><div class="card" id="q1_13">
+  <div class="qn">Question 24</div>
+  <p class="stem">Which of these is a vector quantity?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_13_0" data-k="1_13" data-i="0"><span class="ol">a</span><span>distance</span></button><button type="button" class="opt" id="o1_13_1" data-k="1_13" data-i="1"><span class="ol">b</span><span>displacement</span></button><button type="button" class="opt" id="o1_13_2" data-k="1_13" data-i="2"><span class="ol">c</span><span>speed</span></button><button type="button" class="opt" id="o1_13_3" data-k="1_13" data-i="3"><span class="ol">d</span><span>time</span></button></div>
+  <div class="reveal" id="rv1_13"></div>
+</div><div class="card" id="q1_14">
+  <div class="qn">Question 25</div>
+  <p class="stem">Ignoring air resistance, the acceleration of a falling object near the Earth is</p>
+  <div class="opts"><button type="button" class="opt" id="o1_14_0" data-k="1_14" data-i="0"><span class="ol">a</span><span>the same for all objects, about 10 m/s² downward</span></button><button type="button" class="opt" id="o1_14_1" data-k="1_14" data-i="1"><span class="ol">b</span><span>greater for heavy objects</span></button><button type="button" class="opt" id="o1_14_2" data-k="1_14" data-i="2"><span class="ol">c</span><span>greater for light objects</span></button><button type="button" class="opt" id="o1_14_3" data-k="1_14" data-i="3"><span class="ol">d</span><span>zero</span></button></div>
+  <div class="reveal" id="rv1_14"></div>
+</div><div class="card" id="q1_15">
+  <div class="qn">Question 26</div>
+  <p class="stem">The four kinematics equations only work when</p>
+  <div class="opts"><button type="button" class="opt" id="o1_15_0" data-k="1_15" data-i="0"><span class="ol">a</span><span>the object is at rest</span></button><button type="button" class="opt" id="o1_15_1" data-k="1_15" data-i="1"><span class="ol">b</span><span>the acceleration is constant</span></button><button type="button" class="opt" id="o1_15_2" data-k="1_15" data-i="2"><span class="ol">c</span><span>the object is falling</span></button><button type="button" class="opt" id="o1_15_3" data-k="1_15" data-i="3"><span class="ol">d</span><span>the velocity is zero</span></button></div>
+  <div class="reveal" id="rv1_15"></div>
+</div><div class="card" id="q1_16">
+  <div class="qn">Question 27</div>
+  <p class="stem">Newton’s first law is also called the law of</p>
+  <div class="opts"><button type="button" class="opt" id="o1_16_0" data-k="1_16" data-i="0"><span class="ol">a</span><span>action and reaction</span></button><button type="button" class="opt" id="o1_16_1" data-k="1_16" data-i="1"><span class="ol">b</span><span>gravity</span></button><button type="button" class="opt" id="o1_16_2" data-k="1_16" data-i="2"><span class="ol">c</span><span>acceleration</span></button><button type="button" class="opt" id="o1_16_3" data-k="1_16" data-i="3"><span class="ol">d</span><span>inertia</span></button></div>
+  <div class="reveal" id="rv1_16"></div>
+</div><div class="card" id="q1_17">
+  <div class="qn">Question 28</div>
+  <p class="stem">If the net force on an object is zero, the object’s velocity</p>
+  <div class="opts"><button type="button" class="opt" id="o1_17_0" data-k="1_17" data-i="0"><span class="ol">a</span><span>must be zero</span></button><button type="button" class="opt" id="o1_17_1" data-k="1_17" data-i="1"><span class="ol">b</span><span>does not change</span></button><button type="button" class="opt" id="o1_17_2" data-k="1_17" data-i="2"><span class="ol">c</span><span>increases</span></button><button type="button" class="opt" id="o1_17_3" data-k="1_17" data-i="3"><span class="ol">d</span><span>decreases</span></button></div>
+  <div class="reveal" id="rv1_17"></div>
+</div><div class="card" id="q1_18">
+  <div class="qn">Question 29</div>
+  <p class="stem">Using g = 10 m/s², the weight of a 6 kg object is</p>
+  <div class="opts"><button type="button" class="opt" id="o1_18_0" data-k="1_18" data-i="0"><span class="ol">a</span><span>0.6 N</span></button><button type="button" class="opt" id="o1_18_1" data-k="1_18" data-i="1"><span class="ol">b</span><span>6 N</span></button><button type="button" class="opt" id="o1_18_2" data-k="1_18" data-i="2"><span class="ol">c</span><span>60 N</span></button><button type="button" class="opt" id="o1_18_3" data-k="1_18" data-i="3"><span class="ol">d</span><span>600 N</span></button></div>
+  <div class="reveal" id="rv1_18"></div>
+</div><div class="card" id="q1_19">
+  <div class="qn">Question 30</div>
+  <p class="stem">You push on a wall with a force of 50 N. According to Newton’s third law, the wall</p>
+  <div class="opts"><button type="button" class="opt" id="o1_19_0" data-k="1_19" data-i="0"><span class="ol">a</span><span>pushes back on you with less than 50 N</span></button><button type="button" class="opt" id="o1_19_1" data-k="1_19" data-i="1"><span class="ol">b</span><span>does not push on you</span></button><button type="button" class="opt" id="o1_19_2" data-k="1_19" data-i="2"><span class="ol">c</span><span>pushes back on you with 50 N</span></button><button type="button" class="opt" id="o1_19_3" data-k="1_19" data-i="3"><span class="ol">d</span><span>pushes on the floor with 50 N</span></button></div>
+  <div class="reveal" id="rv1_19"></div>
+</div><div class="card" id="q1_20">
+  <div class="qn">Question 31</div>
+  <p class="stem">Friction between two surfaces always acts</p>
+  <div class="opts"><button type="button" class="opt" id="o1_20_0" data-k="1_20" data-i="0"><span class="ol">a</span><span>opposite the motion</span></button><button type="button" class="opt" id="o1_20_1" data-k="1_20" data-i="1"><span class="ol">b</span><span>in the direction of the motion</span></button><button type="button" class="opt" id="o1_20_2" data-k="1_20" data-i="2"><span class="ol">c</span><span>straight down</span></button><button type="button" class="opt" id="o1_20_3" data-k="1_20" data-i="3"><span class="ol">d</span><span>straight up</span></button></div>
+  <div class="reveal" id="rv1_20"></div>
+</div><div class="card" id="q1_21">
+  <div class="qn">Question 32</div>
+  <p class="stem">A book rests on a level table. Its free-body diagram shows</p>
+  <div class="opts"><button type="button" class="opt" id="o1_21_0" data-k="1_21" data-i="0"><span class="ol">a</span><span>weight down only</span></button><button type="button" class="opt" id="o1_21_1" data-k="1_21" data-i="1"><span class="ol">b</span><span>weight down and motion to the right</span></button><button type="button" class="opt" id="o1_21_2" data-k="1_21" data-i="2"><span class="ol">c</span><span>three arrows, one for the table</span></button><button type="button" class="opt" id="o1_21_3" data-k="1_21" data-i="3"><span class="ol">d</span><span>weight down and the normal force up, equal in length</span></button></div>
+  <div class="reveal" id="rv1_21"></div>
+</div><div class="card" id="q1_22">
+  <div class="qn">Question 33</div>
+  <p class="stem">The kinetic energy of a 2 kg ball moving at 3 m/s is</p>
+  <div class="opts"><button type="button" class="opt" id="o1_22_0" data-k="1_22" data-i="0"><span class="ol">a</span><span>3 J</span></button><button type="button" class="opt" id="o1_22_1" data-k="1_22" data-i="1"><span class="ol">b</span><span>6 J</span></button><button type="button" class="opt" id="o1_22_2" data-k="1_22" data-i="2"><span class="ol">c</span><span>18 J</span></button><button type="button" class="opt" id="o1_22_3" data-k="1_22" data-i="3"><span class="ol">d</span><span>9 J</span></button></div>
+  <div class="reveal" id="rv1_22"></div>
+</div><div class="card" id="q1_23">
+  <div class="qn">Question 34</div>
+  <p class="stem">If an object’s speed doubles, its kinetic energy</p>
+  <div class="opts"><button type="button" class="opt" id="o1_23_0" data-k="1_23" data-i="0"><span class="ol">a</span><span>stays the same</span></button><button type="button" class="opt" id="o1_23_1" data-k="1_23" data-i="1"><span class="ol">b</span><span>becomes four times as large</span></button><button type="button" class="opt" id="o1_23_2" data-k="1_23" data-i="2"><span class="ol">c</span><span>doubles</span></button><button type="button" class="opt" id="o1_23_3" data-k="1_23" data-i="3"><span class="ol">d</span><span>is cut in half</span></button></div>
+  <div class="reveal" id="rv1_23"></div>
+</div><div class="card" id="q1_24">
+  <div class="qn">Question 35</div>
+  <p class="stem">A roller coaster car rolls from the top of a hill to the bottom with no friction. Its</p>
+  <div class="opts"><button type="button" class="opt" id="o1_24_0" data-k="1_24" data-i="0"><span class="ol">a</span><span>kinetic energy becomes potential energy</span></button><button type="button" class="opt" id="o1_24_1" data-k="1_24" data-i="1"><span class="ol">b</span><span>total energy increases</span></button><button type="button" class="opt" id="o1_24_2" data-k="1_24" data-i="2"><span class="ol">c</span><span>potential energy becomes kinetic energy, and the total stays the same</span></button><button type="button" class="opt" id="o1_24_3" data-k="1_24" data-i="3"><span class="ol">d</span><span>total energy decreases</span></button></div>
+  <div class="reveal" id="rv1_24"></div>
+</div><div class="card" id="q1_25">
+  <div class="qn">Question 36</div>
+  <p class="stem">The energy a machine “loses” almost always ends up as</p>
+  <div class="opts"><button type="button" class="opt" id="o1_25_0" data-k="1_25" data-i="0"><span class="ol">a</span><span>thermal energy</span></button><button type="button" class="opt" id="o1_25_1" data-k="1_25" data-i="1"><span class="ol">b</span><span>chemical energy</span></button><button type="button" class="opt" id="o1_25_2" data-k="1_25" data-i="2"><span class="ol">c</span><span>nuclear energy</span></button><button type="button" class="opt" id="o1_25_3" data-k="1_25" data-i="3"><span class="ol">d</span><span>potential energy</span></button></div>
+  <div class="reveal" id="rv1_25"></div>
+</div><div class="card" id="q1_26">
+  <div class="qn">Question 37</div>
+  <p class="stem">Which is a drawback of solar power?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_26_0" data-k="1_26" data-i="0"><span class="ol">a</span><span>it releases the most carbon dioxide</span></button><button type="button" class="opt" id="o1_26_1" data-k="1_26" data-i="1"><span class="ol">b</span><span>it leaves radioactive waste</span></button><button type="button" class="opt" id="o1_26_2" data-k="1_26" data-i="2"><span class="ol">c</span><span>it needs a large river</span></button><button type="button" class="opt" id="o1_26_3" data-k="1_26" data-i="3"><span class="ol">d</span><span>it produces nothing at night</span></button></div>
+  <div class="reveal" id="rv1_26"></div>
+</div><div class="card" id="q1_27">
+  <div class="qn">Question 38</div>
+  <p class="stem">The units of momentum are</p>
+  <div class="opts"><button type="button" class="opt" id="o1_27_0" data-k="1_27" data-i="0"><span class="ol">a</span><span>N</span></button><button type="button" class="opt" id="o1_27_1" data-k="1_27" data-i="1"><span class="ol">b</span><span>J</span></button><button type="button" class="opt" id="o1_27_2" data-k="1_27" data-i="2"><span class="ol">c</span><span>kg·m/s²</span></button><button type="button" class="opt" id="o1_27_3" data-k="1_27" data-i="3"><span class="ol">d</span><span>kg·m/s</span></button></div>
+  <div class="reveal" id="rv1_27"></div>
+</div><div class="card" id="q1_28">
+  <div class="qn">Question 39</div>
+  <p class="stem">The momentum of a 3 kg cart moving at 4 m/s is</p>
+  <div class="opts"><button type="button" class="opt" id="o1_28_0" data-k="1_28" data-i="0"><span class="ol">a</span><span>7 kg·m/s</span></button><button type="button" class="opt" id="o1_28_1" data-k="1_28" data-i="1"><span class="ol">b</span><span>1.3 kg·m/s</span></button><button type="button" class="opt" id="o1_28_2" data-k="1_28" data-i="2"><span class="ol">c</span><span>12 kg·m/s</span></button><button type="button" class="opt" id="o1_28_3" data-k="1_28" data-i="3"><span class="ol">d</span><span>24 kg·m/s</span></button></div>
+  <div class="reveal" id="rv1_28"></div>
+</div><div class="card" id="q1_29">
+  <div class="qn">Question 40</div>
+  <p class="stem">Which quantity is conserved in every collision?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_29_0" data-k="1_29" data-i="0"><span class="ol">a</span><span>momentum</span></button><button type="button" class="opt" id="o1_29_1" data-k="1_29" data-i="1"><span class="ol">b</span><span>kinetic energy</span></button><button type="button" class="opt" id="o1_29_2" data-k="1_29" data-i="2"><span class="ol">c</span><span>velocity</span></button><button type="button" class="opt" id="o1_29_3" data-k="1_29" data-i="3"><span class="ol">d</span><span>speed</span></button></div>
+  <div class="reveal" id="rv1_29"></div>
+</div></section>
+<section class="sec" id="sec2"><h2>True or False <span class="rng">41–48</span></h2><div class="card tfcard" id="q2_0">
+  <div class="qn">Question 41</div>
+  <p class="stem">The scientific method lets people who disagree with each other still share and check findings.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_0_1" data-k="2_0" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_0_0" data-k="2_0" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_0"></div>
+</div><div class="card tfcard" id="q2_1">
+  <div class="qn">Question 42</div>
+  <p class="stem">Science can tell us whether something is right or wrong to do.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_1_1" data-k="2_1" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_1_0" data-k="2_1" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_1"></div>
+</div><div class="card tfcard" id="q2_2">
+  <div class="qn">Question 43</div>
+  <p class="stem">Galileo was correct about every argument he made.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_2_1" data-k="2_2" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_2_0" data-k="2_2" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_2"></div>
+</div><div class="card tfcard" id="q2_3">
+  <div class="qn">Question 44</div>
+  <p class="stem">An object moving at a constant velocity has zero acceleration.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_3_1" data-k="2_3" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_3_0" data-k="2_3" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_3"></div>
+</div><div class="card tfcard" id="q2_4">
+  <div class="qn">Question 45</div>
+  <p class="stem">An astronaut’s mass is the same on the Moon as it is on the Earth.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_4_1" data-k="2_4" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_4_0" data-k="2_4" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_4"></div>
+</div><div class="card tfcard" id="q2_5">
+  <div class="qn">Question 46</div>
+  <p class="stem">An action force and its reaction force act on the same object.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_5_1" data-k="2_5" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_5_0" data-k="2_5" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_5"></div>
+</div><div class="card tfcard" id="q2_6">
+  <div class="qn">Question 47</div>
+  <p class="stem">Energy cannot be created or destroyed.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_6_1" data-k="2_6" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_6_0" data-k="2_6" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_6"></div>
+</div><div class="card tfcard" id="q2_7">
+  <div class="qn">Question 48</div>
+  <p class="stem">Kinetic energy is conserved in every collision.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_7_1" data-k="2_7" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_7_0" data-k="2_7" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_7"></div>
+</div></section>
+<section class="sec" id="sec3"><h2>Calculations (4 points each) <span class="rng">49–54</span></h2><p class="secnote">Work each one out on paper first. Type the number only; the unit is already beside the box. Round to 2 or 3 significant figures, or do not round at all.</p><div class="card" id="q3_0">
+  <div class="qn">Question 49 · 4 points</div>
+  <p class="stem">You measure the length of a table as 47 cm. The accepted value is 50 cm. Find the percent error.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_0" data-k="3_0" placeholder="number only" autocomplete="off"><span class="unit">%</span></div>
+  <div class="readas" id="ra3_0" data-u="%"></div>
+  <div class="reveal" id="rv3_0"></div>
+</div><div class="card" id="q3_1">
+  <div class="qn">Question 50 · 4 points</div>
+  <p class="stem">A motorcycle speeds up from rest to 24 m/s in 6.0 s. Find its acceleration.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_1" data-k="3_1" placeholder="number only" autocomplete="off"><span class="unit">m/s²</span></div>
+  <div class="readas" id="ra3_1" data-u="m/s²"></div>
+  <div class="reveal" id="rv3_1"></div>
+</div><div class="card" id="q3_2">
+  <div class="qn">Question 51 · 4 points</div>
+  <p class="stem">A rock is dropped from rest off a bridge and falls for 3.0 s before it hits the water. How far did it fall? Use a = 10 m/s².</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_2" data-k="3_2" placeholder="number only" autocomplete="off"><span class="unit">m</span></div>
+  <div class="readas" id="ra3_2" data-u="m"></div>
+  <div class="reveal" id="rv3_2"></div>
+</div><div class="card" id="q3_3">
+  <div class="qn">Question 52 · 4 points</div>
+  <p class="stem">A box presses on the floor with a normal force of 50 N. The coefficient of friction is 0.20. Find the friction force.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_3" data-k="3_3" placeholder="number only" autocomplete="off"><span class="unit">N</span></div>
+  <div class="readas" id="ra3_3" data-u="N"></div>
+  <div class="reveal" id="rv3_3"></div>
+</div><div class="card" id="q3_4">
+  <div class="qn">Question 53 · 4 points</div>
+  <p class="stem">A motor takes in 800 J of electrical energy and puts out 600 J of useful energy. Find its efficiency.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_4" data-k="3_4" placeholder="number only" autocomplete="off"><span class="unit">%</span></div>
+  <div class="readas" id="ra3_4" data-u="%"></div>
+  <div class="reveal" id="rv3_4"></div>
+</div><div class="card" id="q3_5">
+  <div class="qn">Question 54 · 4 points</div>
+  <p class="stem">A 4.0 kg cart moving at 6.0 m/s runs into a 2.0 kg cart at rest. They stick together. Find their velocity afterwards.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_5" data-k="3_5" placeholder="number only" autocomplete="off"><span class="unit">m/s</span></div>
+  <div class="readas" id="ra3_5" data-u="m/s"></div>
+  <div class="reveal" id="rv3_5"></div>
+</div></section>
+<section class="sec" id="sec4"><h2>Reading Graphs <span class="rng">55–58</span></h2><p class="secnote">Each graph has two questions. Type numbers the same way as in the calculations.</p><div class="card" id="q4_0">
+  <div class="qn">Question 55 · 2 points</div>
+  <p class="stem">Graph A is a velocity–time graph. Find the acceleration.</p><div class="figbox"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="13"><line x1="52" y1="28" x2="52" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="52" y="242" text-anchor="middle">0</text><line x1="111" y1="28" x2="111" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="111" y="242" text-anchor="middle">1</text><line x1="170" y1="28" x2="170" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="170" y="242" text-anchor="middle">2</text><line x1="229" y1="28" x2="229" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="229" y="242" text-anchor="middle">3</text><line x1="288" y1="28" x2="288" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="288" y="242" text-anchor="middle">4</text><line x1="347" y1="28" x2="347" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="347" y="242" text-anchor="middle">5</text><line x1="406" y1="28" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="406" y="242" text-anchor="middle">6</text><line x1="52" y1="226" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="230" text-anchor="end">0</text><line x1="52" y1="186.4" x2="406" y2="186.4" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="190.4" text-anchor="end">4</text><line x1="52" y1="146.8" x2="406" y2="146.8" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="150.8" text-anchor="end">8</text><line x1="52" y1="107.2" x2="406" y2="107.2" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="111.2" text-anchor="end">12</text><line x1="52" y1="67.6" x2="406" y2="67.6" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="71.6" text-anchor="end">16</text><line x1="52" y1="28" x2="406" y2="28" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="32" text-anchor="end">20</text><rect x="52" y="28" width="354" height="198" fill="none" stroke="#17241c" stroke-width="1.2"/><polyline fill="none" stroke="#17241c" stroke-width="2.6" points="52,186.4 406,67.6"/><circle cx="52" cy="186.4" r="3.4" fill="#17241c"/><circle cx="406" cy="67.6" r="3.4" fill="#17241c"/><text x="229" y="264" text-anchor="middle">time (s)</text><text transform="translate(14 127) rotate(-90)" text-anchor="middle">velocity (m/s)</text><text x="229" y="17" text-anchor="middle" font-weight="bold">Graph A</text></svg></div>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_0" data-k="4_0" placeholder="number only" autocomplete="off"><span class="unit">m/s²</span></div>
+  <div class="readas" id="ra4_0" data-u="m/s²"></div>
+  <div class="reveal" id="rv4_0"></div>
+</div><div class="card" id="q4_1">
+  <div class="qn">Question 56 · 3 points</div>
+  <p class="stem">Graph A is a velocity–time graph. Find the displacement during the 6 s.</p><div class="figbox"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="13"><line x1="52" y1="28" x2="52" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="52" y="242" text-anchor="middle">0</text><line x1="111" y1="28" x2="111" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="111" y="242" text-anchor="middle">1</text><line x1="170" y1="28" x2="170" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="170" y="242" text-anchor="middle">2</text><line x1="229" y1="28" x2="229" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="229" y="242" text-anchor="middle">3</text><line x1="288" y1="28" x2="288" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="288" y="242" text-anchor="middle">4</text><line x1="347" y1="28" x2="347" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="347" y="242" text-anchor="middle">5</text><line x1="406" y1="28" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="406" y="242" text-anchor="middle">6</text><line x1="52" y1="226" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="230" text-anchor="end">0</text><line x1="52" y1="186.4" x2="406" y2="186.4" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="190.4" text-anchor="end">4</text><line x1="52" y1="146.8" x2="406" y2="146.8" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="150.8" text-anchor="end">8</text><line x1="52" y1="107.2" x2="406" y2="107.2" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="111.2" text-anchor="end">12</text><line x1="52" y1="67.6" x2="406" y2="67.6" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="71.6" text-anchor="end">16</text><line x1="52" y1="28" x2="406" y2="28" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="32" text-anchor="end">20</text><rect x="52" y="28" width="354" height="198" fill="none" stroke="#17241c" stroke-width="1.2"/><polyline fill="none" stroke="#17241c" stroke-width="2.6" points="52,186.4 406,67.6"/><circle cx="52" cy="186.4" r="3.4" fill="#17241c"/><circle cx="406" cy="67.6" r="3.4" fill="#17241c"/><text x="229" y="264" text-anchor="middle">time (s)</text><text transform="translate(14 127) rotate(-90)" text-anchor="middle">velocity (m/s)</text><text x="229" y="17" text-anchor="middle" font-weight="bold">Graph A</text></svg></div>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_1" data-k="4_1" placeholder="number only" autocomplete="off"><span class="unit">m</span></div>
+  <div class="readas" id="ra4_1" data-u="m"></div>
+  <div class="reveal" id="rv4_1"></div>
+</div><div class="card" id="q4_2">
+  <div class="qn">Question 57 · 2 points</div>
+  <p class="stem">Graph B is a distance–time graph. During which time interval is the object at rest?</p><div class="figbox"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="13"><line x1="52" y1="28" x2="52" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="52" y="242" text-anchor="middle">0</text><line x1="87.4" y1="28" x2="87.4" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="87.4" y="242" text-anchor="middle">1</text><line x1="122.8" y1="28" x2="122.8" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="122.8" y="242" text-anchor="middle">2</text><line x1="158.2" y1="28" x2="158.2" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="158.2" y="242" text-anchor="middle">3</text><line x1="193.6" y1="28" x2="193.6" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="193.6" y="242" text-anchor="middle">4</text><line x1="229" y1="28" x2="229" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="229" y="242" text-anchor="middle">5</text><line x1="264.4" y1="28" x2="264.4" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="264.4" y="242" text-anchor="middle">6</text><line x1="299.79999999999995" y1="28" x2="299.79999999999995" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="299.79999999999995" y="242" text-anchor="middle">7</text><line x1="335.2" y1="28" x2="335.2" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="335.2" y="242" text-anchor="middle">8</text><line x1="370.6" y1="28" x2="370.6" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="370.6" y="242" text-anchor="middle">9</text><line x1="406" y1="28" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="406" y="242" text-anchor="middle">10</text><line x1="52" y1="226" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="230" text-anchor="end">0</text><line x1="52" y1="193" x2="406" y2="193" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="197" text-anchor="end">4</text><line x1="52" y1="160" x2="406" y2="160" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="164" text-anchor="end">8</text><line x1="52" y1="127" x2="406" y2="127" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="131" text-anchor="end">12</text><line x1="52" y1="94" x2="406" y2="94" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="98" text-anchor="end">16</text><line x1="52" y1="61" x2="406" y2="61" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="65" text-anchor="end">20</text><line x1="52" y1="28" x2="406" y2="28" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="32" text-anchor="end">24</text><rect x="52" y="28" width="354" height="198" fill="none" stroke="#17241c" stroke-width="1.2"/><polyline fill="none" stroke="#17241c" stroke-width="2.6" points="52,226 193.6,127 299.79999999999995,127 406,28"/><circle cx="52" cy="226" r="3.4" fill="#17241c"/><circle cx="193.6" cy="127" r="3.4" fill="#17241c"/><circle cx="299.79999999999995" cy="127" r="3.4" fill="#17241c"/><circle cx="406" cy="28" r="3.4" fill="#17241c"/><text x="229" y="264" text-anchor="middle">time (s)</text><text transform="translate(14 127) rotate(-90)" text-anchor="middle">distance (m)</text><text x="229" y="17" text-anchor="middle" font-weight="bold">Graph B</text></svg></div>
+  <div class="opts"><button type="button" class="opt" id="o4_2_0" data-k="4_2" data-i="0"><span class="ol">a</span><span>from 0 s to 4 s</span></button><button type="button" class="opt" id="o4_2_1" data-k="4_2" data-i="1"><span class="ol">b</span><span>from 4 s to 7 s</span></button><button type="button" class="opt" id="o4_2_2" data-k="4_2" data-i="2"><span class="ol">c</span><span>from 7 s to 10 s</span></button><button type="button" class="opt" id="o4_2_3" data-k="4_2" data-i="3"><span class="ol">d</span><span>it is never at rest</span></button></div>
+  <div class="reveal" id="rv4_2"></div>
+</div><div class="card" id="q4_3">
+  <div class="qn">Question 58 · 3 points</div>
+  <p class="stem">Graph B is a distance–time graph. Find the velocity during the first 4 s.</p><div class="figbox"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="13"><line x1="52" y1="28" x2="52" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="52" y="242" text-anchor="middle">0</text><line x1="87.4" y1="28" x2="87.4" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="87.4" y="242" text-anchor="middle">1</text><line x1="122.8" y1="28" x2="122.8" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="122.8" y="242" text-anchor="middle">2</text><line x1="158.2" y1="28" x2="158.2" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="158.2" y="242" text-anchor="middle">3</text><line x1="193.6" y1="28" x2="193.6" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="193.6" y="242" text-anchor="middle">4</text><line x1="229" y1="28" x2="229" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="229" y="242" text-anchor="middle">5</text><line x1="264.4" y1="28" x2="264.4" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="264.4" y="242" text-anchor="middle">6</text><line x1="299.79999999999995" y1="28" x2="299.79999999999995" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="299.79999999999995" y="242" text-anchor="middle">7</text><line x1="335.2" y1="28" x2="335.2" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="335.2" y="242" text-anchor="middle">8</text><line x1="370.6" y1="28" x2="370.6" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="370.6" y="242" text-anchor="middle">9</text><line x1="406" y1="28" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="406" y="242" text-anchor="middle">10</text><line x1="52" y1="226" x2="406" y2="226" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="230" text-anchor="end">0</text><line x1="52" y1="193" x2="406" y2="193" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="197" text-anchor="end">4</text><line x1="52" y1="160" x2="406" y2="160" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="164" text-anchor="end">8</text><line x1="52" y1="127" x2="406" y2="127" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="131" text-anchor="end">12</text><line x1="52" y1="94" x2="406" y2="94" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="98" text-anchor="end">16</text><line x1="52" y1="61" x2="406" y2="61" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="65" text-anchor="end">20</text><line x1="52" y1="28" x2="406" y2="28" stroke="#c9d1d6" stroke-width="1"/><text x="45" y="32" text-anchor="end">24</text><rect x="52" y="28" width="354" height="198" fill="none" stroke="#17241c" stroke-width="1.2"/><polyline fill="none" stroke="#17241c" stroke-width="2.6" points="52,226 193.6,127 299.79999999999995,127 406,28"/><circle cx="52" cy="226" r="3.4" fill="#17241c"/><circle cx="193.6" cy="127" r="3.4" fill="#17241c"/><circle cx="299.79999999999995" cy="127" r="3.4" fill="#17241c"/><circle cx="406" cy="28" r="3.4" fill="#17241c"/><text x="229" y="264" text-anchor="middle">time (s)</text><text transform="translate(14 127) rotate(-90)" text-anchor="middle">distance (m)</text><text x="229" y="17" text-anchor="middle" font-weight="bold">Graph B</text></svg></div>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_3" data-k="4_3" placeholder="number only" autocomplete="off"><span class="unit">m/s</span></div>
+  <div class="readas" id="ra4_3" data-u="m/s"></div>
+  <div class="reveal" id="rv4_3"></div>
+</div></section>
+<section class="sec" id="sec5"><h2>Word Problems <span class="rng">59–62</span></h2><p class="secnote">Each problem has two parts. Type numbers the same way as in the calculations.</p><div class="card" id="q5_0">
+  <div class="qn">Question 59 · 2 points</div>
+  <p class="stem">Mr. Murray’s 1,000 kg car is stopped at a red light. When the light turns green, the engine gives the car a net force of 3,000 N. Find the car’s acceleration.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in5_0" data-k="5_0" placeholder="number only" autocomplete="off"><span class="unit">m/s²</span></div>
+  <div class="readas" id="ra5_0" data-u="m/s²"></div>
+  <div class="reveal" id="rv5_0"></div>
+</div><div class="card" id="q5_1">
+  <div class="qn">Question 60 · 3 points</div>
+  <p class="stem">For the same car (1,000 kg, net force 3,000 N, starting from rest): Find how fast the car is moving 5.0 s after the light turns green.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in5_1" data-k="5_1" placeholder="number only" autocomplete="off"><span class="unit">m/s</span></div>
+  <div class="readas" id="ra5_1" data-u="m/s"></div>
+  <div class="reveal" id="rv5_1"></div>
+</div><div class="card" id="q5_2">
+  <div class="qn">Question 61 · 2 points</div>
+  <p class="stem">A squirrel knocks a 0.50 kg flowerpot off a ledge 5.0 m above the ground. Ignore air resistance and use g = 10 m/s². Find the flowerpot’s gravitational potential energy while it is on the ledge.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in5_2" data-k="5_2" placeholder="number only" autocomplete="off"><span class="unit">J</span></div>
+  <div class="readas" id="ra5_2" data-u="J"></div>
+  <div class="reveal" id="rv5_2"></div>
+</div><div class="card" id="q5_3">
+  <div class="qn">Question 62 · 3 points</div>
+  <p class="stem">For the same flowerpot (0.50 kg, falling 5.0 m, g = 10 m/s²): Use conservation of energy to find its speed just before it hits the ground.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in5_3" data-k="5_3" placeholder="number only" autocomplete="off"><span class="unit">m/s</span></div>
+  <div class="readas" id="ra5_3" data-u="m/s"></div>
+  <div class="reveal" id="rv5_3"></div>
+</div></section>
+<section class="sec" id="sec6"><h2>Collision Questions (2 points each) <span class="rng">63–66</span></h2><div class="card" id="q6_0">
+  <div class="qn">Question 63 · 2 points</div>
+  <p class="stem">A moving car crashes into a parked car. The two cars crumple and lock together. What kind of collision is this?</p>
+  <div class="opts"><button type="button" class="opt" id="o6_0_0" data-k="6_0" data-i="0"><span class="ol">a</span><span>elastic</span></button><button type="button" class="opt" id="o6_0_1" data-k="6_0" data-i="1"><span class="ol">b</span><span>inelastic</span></button><button type="button" class="opt" id="o6_0_2" data-k="6_0" data-i="2"><span class="ol">c</span><span>perfectly inelastic</span></button><button type="button" class="opt" id="o6_0_3" data-k="6_0" data-i="3"><span class="ol">d</span><span>momentum was not conserved</span></button></div>
+  <div class="reveal" id="rv6_0"></div>
+</div><div class="card" id="q6_1">
+  <div class="qn">Question 64 · 2 points</div>
+  <p class="stem">For the same crash: Is the total momentum of the two cars the same before and after?</p>
+  <div class="opts"><button type="button" class="opt" id="o6_1_0" data-k="6_1" data-i="0"><span class="ol">a</span><span>yes, momentum is conserved in every collision</span></button><button type="button" class="opt" id="o6_1_1" data-k="6_1" data-i="1"><span class="ol">b</span><span>no, momentum is lost when the cars crumple</span></button><button type="button" class="opt" id="o6_1_2" data-k="6_1" data-i="2"><span class="ol">c</span><span>no, momentum is only conserved in elastic collisions</span></button><button type="button" class="opt" id="o6_1_3" data-k="6_1" data-i="3"><span class="ol">d</span><span>only if the two cars have the same mass</span></button></div>
+  <div class="reveal" id="rv6_1"></div>
+</div><div class="card" id="q6_2">
+  <div class="qn">Question 65 · 2 points</div>
+  <p class="stem">For the same crash: Is the total kinetic energy the same before and after?</p>
+  <div class="opts"><button type="button" class="opt" id="o6_2_0" data-k="6_2" data-i="0"><span class="ol">a</span><span>yes, energy cannot be destroyed, so the kinetic energy stays the same</span></button><button type="button" class="opt" id="o6_2_1" data-k="6_2" data-i="1"><span class="ol">b</span><span>no, some of the kinetic energy becomes other forms of energy</span></button><button type="button" class="opt" id="o6_2_2" data-k="6_2" data-i="2"><span class="ol">c</span><span>yes, because the cars stuck together</span></button><button type="button" class="opt" id="o6_2_3" data-k="6_2" data-i="3"><span class="ol">d</span><span>no, the kinetic energy becomes momentum</span></button></div>
+  <div class="reveal" id="rv6_2"></div>
+</div><div class="card" id="q6_3">
+  <div class="qn">Question 66 · 2 points</div>
+  <p class="stem">For the same crash: Where did the missing kinetic energy go?</p>
+  <div class="opts"><button type="button" class="opt" id="o6_3_0" data-k="6_3" data-i="0"><span class="ol">a</span><span>into gravitational potential energy</span></button><button type="button" class="opt" id="o6_3_1" data-k="6_3" data-i="1"><span class="ol">b</span><span>it was destroyed</span></button><button type="button" class="opt" id="o6_3_2" data-k="6_3" data-i="2"><span class="ol">c</span><span>into momentum</span></button><button type="button" class="opt" id="o6_3_3" data-k="6_3" data-i="3"><span class="ol">d</span><span>into thermal energy, sound and bending the metal</span></button></div>
+  <div class="reveal" id="rv6_3"></div>
+</div></section>
+<section class="sec" id="essaysec" style="display:none"><h2>Honors Essay <span class="rng">10 points, graded by Mr. Murray</span></h2>
+<div class="card"><p class="stem">We have learned numerous historical examples about the development of science into what it is today, from holistic science to stories about Galileo. Pick one science history example and relate it to appropriate lessons in moral virtue.</p><p class="exlead">Here is an overly brief example. Do not use this one for your choice.</p><div class="ex">Historically, during the early industrial age, coal power plants were heavily relied upon to produce the vast majority of power, and coal was even used for steam-based devices. This produced a lot of pollution, which was very bad for the environment. However, it would be wrong to consider everyone who came before us evil just because their circumstances were different. It is true that they damaged the environment, but it is also true that they innovated and created electricity that saved lives. Today, our modern “clean” sources of energy still damage the environment, and the whole system that relies on electricity is a constant trade-off between pollution and production, managed as admirably as we can. Therefore, it would be morally wrong to arrogantly sneer at people in the past and treat them all as evil.</div>
+<textarea id="essay" placeholder="Type your essay here."></textarea><div class="readas" id="essaycount">0 words</div></div></section>
+</main>
+<div id="eqpanel"><p><b>Equations</b> &nbsp; 1. v = d/t &nbsp;&nbsp; 2. a = Δv/t &nbsp;&nbsp; 3. d = v<sub>i</sub>t + ½at² &nbsp;&nbsp; 4. v<sub>f</sub>² − v<sub>i</sub>² = 2ad</p><p>F = ma &nbsp;&nbsp; weight = mg &nbsp;&nbsp; friction = μ × normal force &nbsp;&nbsp; KE = ½mv² &nbsp;&nbsp; GPE = mgh &nbsp;&nbsp; p = mv</p><p>efficiency = (energy out ÷ energy in) × 100 &nbsp;&nbsp; percent error = (|measured − accepted| ÷ accepted) × 100</p><p>Total momentum before = total momentum after. &nbsp;&nbsp; Use g = 10 m/s².</p></div>
+<div id="gradebar"><input id="nameinput" placeholder="Type your name" autocomplete="name"><button id="eqbtn" type="button">Equations</button><button id="gradebtn">TURN IN</button></div>
+<div id="overlay"><div id="modalbox"><h2 id="mtitle"></h2><p id="mtext"></p><div class="row"><button id="mgo">Go back</button><button id="many">Turn it in</button></div></div></div>
+
+<script>
+const SECTIONS=[{"name":"Matching","items":[{"t":"match","q":["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10"]}]},{"name":"Multiple Choice","items":[{"t":"mc","q":"q11","p":1},{"t":"mc","q":"q12","p":1},{"t":"mc","q":"q13","p":1},{"t":"mc","q":"q14","p":1},{"t":"mc","q":"q15","p":1},{"t":"mc","q":"q16","p":1},{"t":"mc","q":"q17","p":1},{"t":"mc","q":"q18","p":1},{"t":"mc","q":"q19","p":1},{"t":"mc","q":"q20","p":1},{"t":"mc","q":"q21","p":1},{"t":"mc","q":"q22","p":1},{"t":"mc","q":"q23","p":1},{"t":"mc","q":"q24","p":1},{"t":"mc","q":"q25","p":1},{"t":"mc","q":"q26","p":1},{"t":"mc","q":"q27","p":1},{"t":"mc","q":"q28","p":1},{"t":"mc","q":"q29","p":1},{"t":"mc","q":"q30","p":1},{"t":"mc","q":"q31","p":1},{"t":"mc","q":"q32","p":1},{"t":"mc","q":"q33","p":1},{"t":"mc","q":"q34","p":1},{"t":"mc","q":"q35","p":1},{"t":"mc","q":"q36","p":1},{"t":"mc","q":"q37","p":1},{"t":"mc","q":"q38","p":1},{"t":"mc","q":"q39","p":1},{"t":"mc","q":"q40","p":1}]},{"name":"True or False","items":[{"t":"tf","q":"q41","p":1},{"t":"tf","q":"q42","p":1},{"t":"tf","q":"q43","p":1},{"t":"tf","q":"q44","p":1},{"t":"tf","q":"q45","p":1},{"t":"tf","q":"q46","p":1},{"t":"tf","q":"q47","p":1},{"t":"tf","q":"q48","p":1}]},{"name":"Calculations (4 points each)","items":[{"t":"num","q":"q49","p":4},{"t":"num","q":"q50","p":4},{"t":"num","q":"q51","p":4},{"t":"num","q":"q52","p":4},{"t":"num","q":"q53","p":4},{"t":"num","q":"q54","p":4}]},{"name":"Reading Graphs","items":[{"t":"num","q":"q55","p":2},{"t":"num","q":"q56","p":3},{"t":"mc","q":"q57","p":2},{"t":"num","q":"q58","p":3}]},{"name":"Word Problems","items":[{"t":"num","q":"q59","p":2},{"t":"num","q":"q60","p":3},{"t":"num","q":"q61","p":2},{"t":"num","q":"q62","p":3}]},{"name":"Collision Questions (2 points each)","items":[{"t":"mc","q":"q63","p":2},{"t":"mc","q":"q64","p":2},{"t":"mc","q":"q65","p":2},{"t":"mc","q":"q66","p":2}]}];
+const META=[{"name":"Matching","first":1,"last":10},{"name":"Multiple Choice","first":11,"last":40},{"name":"True or False","first":41,"last":48},{"name":"Calculations (4 points each)","first":49,"last":54},{"name":"Reading Graphs","first":55,"last":58},{"name":"Word Problems","first":59,"last":62},{"name":"Collision Questions (2 points each)","first":63,"last":66}];
+const TOTAL=100;
+/* ---- settings Mr. Murray can change ---- */
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbz8LtwBhe-XhEd-DDz4xXitK38ITndnDsZKH-4kmBWR6nrO8OI2NM1yv8LE8PgeC_FjIA/exec";
+const QUIZ_ID="physics_midterm";
+const QUIZ_NAME="Physics Midterm Exam";
+const PASSWORD="CautiousPelicansRespectKineticEnergy3.0";   // "" turns the password off
+const SHOW_RESULTS="score";   // "all" = score and right/wrong marks, "score" = score only, "none" = only "Turned in"
+const ESSAY_POINTS=10;
+const LOCAL=false;   // true = grades on this device and sends nothing anywhere
+const KEYDATA="";
+/* ---------------------------------------- */
+let graded=false;
+const pick={}, placed={}, typed={};
+/* ---------- reading what a student typed as a number ----------
+   Accepts plain numbers, thousands commas, e-notation and x 10^n, a trailing unit, text before an equals sign,
+   a minus sign of either kind, the word left, simple fractions and a leading decimal point.
+   Returns null when there is no number to read. */
+function readNumber(text){
+  if(text===null||text===undefined)return null;
+  let s=String(text).toLowerCase().replace(/[−–—]/g,'-').trim();
+  if(s==='')return null;
+  const saysLeft=/\b(left|west|backward|backwards|negative)\b/.test(s);
+  if(s.indexOf('=')!==-1)s=s.slice(s.lastIndexOf('=')+1);
+  s=s.replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+  s=s.replace(/([\d.]+)\s*(?:x|×|\*|·)\s*10\s*\^?\s*([-+]?\d+)/,'$1e$2');
+  let v=null;
+  const fr=s.match(/^[^\d.+-]*([-+]?\s*(?:\d+\.?\d*|\.\d+))\s*\/\s*(\d+\.?\d*|\.\d+)/);
+  if(fr){const a=parseFloat(fr[1].replace(/\s/g,'')),b=parseFloat(fr[2]);if(b!==0)v=a/b;}
+  if(v===null){
+    const m=s.match(/[-+]?\s*(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/);
+    if(!m)return null;
+    v=parseFloat(m[0].replace(/\s/g,''));
+  }
+  if(!isFinite(v))return null;
+  if(saysLeft&&v>0)v=-v;
+  return v;
+}
+function showNumber(v){
+  const r=parseFloat(v.toPrecision(6));
+  return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{maximumSignificantDigits:6});
+}
+function echo(k){
+  const el=document.getElementById('ra'+k); if(!el)return;
+  const t=(typed[k]||'').trim();
+  if(t===''){el.className='readas';el.textContent='';return;}
+  const v=readNumber(t);
+  if(v===null){el.className='readas bad';el.textContent='That does not read as a number. Type digits, like 12 or -0.5.';}
+  else{el.className='readas';el.textContent='Will be graded as: '+showNumber(v)+' '+el.dataset.u;}
+}
+const tidy=s=>String(s).replace(/\s+/g,'').toLowerCase();
+
+/* ---------- keep a copy of the answers on this device until the test is turned in ---------- */
+let started=false;
+function saveKey(){return 'selfgrade_'+QUIZ_ID+'_'+tidy(studentName);}
+function saveNow(){
+  if(!started||graded)return;
+  try{localStorage.setItem(saveKey(),JSON.stringify({pick:pick,placed:placed,typed:typed,essay:(document.getElementById('essay')||{}).value||''}));}catch(e){}
+}
+function clearSave(){try{localStorage.removeItem(saveKey());}catch(e){}}
+function restoreSave(){
+  let d=null;
+  try{d=JSON.parse(localStorage.getItem(saveKey())||'null');}catch(e){d=null;}
+  if(!d)return false;
+  Object.keys(d.pick||{}).forEach(k=>{const b=document.getElementById('o'+k+'_'+d.pick[k]);if(b){b.classList.add('sel');pick[k]=d.pick[k];}});
+  Object.keys(d.placed||{}).forEach(kk=>{
+    const parts=kk.split('|'),tile=document.getElementById('tile'+parts[0]+'_'+d.placed[kk]),slot=document.getElementById('slot'+parts[0]+'_'+parts[1]);
+    if(tile&&slot&&!slot.querySelector('.tile')){slot.appendChild(tile);placed[kk]=d.placed[kk];refreshTray(parts[0]);}
+  });
+  Object.keys(d.typed||{}).forEach(k=>{const inp=document.getElementById('in'+k);if(inp){inp.value=d.typed[k];typed[k]=d.typed[k];echo(k);}});
+  const ee=document.getElementById('essay'); if(ee&&honors&&d.essay){ee.value=d.essay;essayCount();}
+  return true;
+}
+window.addEventListener('beforeunload',e=>{if(started&&!graded){e.preventDefault();e.returnValue='';}});
+
+/* ---------- honors essay and the equations panel ---------- */
+let honors=false;
+function essayText(){const e=document.getElementById('essay');return e?e.value.trim():'';}
+function essayCount(){const t=essayText(),c=document.getElementById('essaycount');if(c)c.textContent=(t?t.split(/\s+/).length:0)+' words';}
+function setupHonors(){
+  const cb=document.getElementById('ghonors'), sec=document.getElementById('essaysec');
+  honors=!!(cb&&cb.checked);
+  if(!sec)return;
+  sec.style.display=honors?'block':'none';
+  if(honors){
+    const b=document.createElement('button'); b.textContent='Honors Essay';
+    b.onclick=()=>sec.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('nav').appendChild(b);
+  }
+}
+(function(){
+  const e=document.getElementById('essay'); if(e)e.addEventListener('input',()=>{essayCount();saveNow();});
+  const q=document.getElementById('eqbtn'); if(q)q.onclick=()=>document.getElementById('eqpanel').classList.toggle('on');
+})();
+
+
+
+
+function normNum(s){
+  if(s===null||s===undefined)return null;
+  const t=String(s).replace(/[−–]/g,'-').replace(/[, ]/g,'').replace(/[^0-9eE.+-]/g,'');
+  if(t==='')return null;
+  const v=parseFloat(t);
+  return isFinite(v)?v:null;
+}
+/* a 1% band, so 3.00 and 2.99 and 3 all count */
+function numOk(got,want){
+  if(got===null)return false;
+  return Math.abs(got-want)<=Math.max(0.01,Math.abs(want)*0.01);
+}
+
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  if(graded)return;
+  const k=b.dataset.k;
+  document.querySelectorAll('#q'+k+' .opt').forEach(o=>o.classList.remove('sel'));
+  b.classList.add('sel'); pick[k]=+b.dataset.i; chips();
+}));
+
+let held=null;
+function clearLive(){document.querySelectorAll('.mslot.live').forEach(s=>s.classList.remove('live'));}
+function refreshTray(k){
+  const tray=document.getElementById('tray'+k); if(!tray)return;
+  const e=tray.querySelector('.trayempty');
+  if(e)e.style.display=tray.querySelectorAll('.tile').length?'none':'block';
+}
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{
+  if(graded)return;
+  const k=t.dataset.k;
+  if(t.parentElement.classList.contains('mslot')){
+    delete placed[k+'|'+t.parentElement.dataset.i];
+    document.getElementById('tray'+k).appendChild(t); refreshTray(k); chips(); return;
+  }
+  if(held===t){held.classList.remove('pick');held=null;clearLive();return;}
+  if(held)held.classList.remove('pick');
+  held=t; t.classList.add('pick'); clearLive();
+  document.querySelectorAll('#q'+k+' .mslot').forEach(s=>s.classList.add('live'));
+}));
+document.querySelectorAll('.mslot').forEach(slot=>slot.addEventListener('click',()=>{
+  if(graded||!held)return;
+  const k=slot.dataset.k;
+  if(held.dataset.k!==k)return;
+  const sitting=slot.querySelector('.tile');
+  if(sitting){document.getElementById('tray'+k).appendChild(sitting);delete placed[k+'|'+slot.dataset.i];}
+  slot.appendChild(held); placed[k+'|'+slot.dataset.i]=+held.dataset.i;
+  held.classList.remove('pick'); held=null; clearLive(); refreshTray(k); chips();
+}));
+document.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{
+  if(graded)return; typed[inp.dataset.k]=inp.value; echo(inp.dataset.k); chips();
+}));
+
+function answeredIn(si){
+  let done=0,tot=0;
+  SECTIONS[si].items.forEach((it,ii)=>{
+    const k=si+'_'+ii;
+    if(it.t==='match'){it.q.forEach((_,ti)=>{tot++;if(placed[k+'|'+ti]!==undefined)done++;});}
+    else if(it.t==='num'){tot++;if(readNumber(typed[k]||'')!==null)done++;}
+    else{tot++;if(pick[k]!==undefined)done++;}
+  });
+  return [done,tot];
+}
+const nav=document.getElementById('nav');
+META.forEach((m,si)=>{
+  const b=document.createElement('button');
+  b.innerHTML=m.name.replace(/^Part [A-D] \u2014 /,'')+' <span class="chip" id="chip'+si+'"></span>';
+  b.onclick=()=>document.getElementById('sec'+si).scrollIntoView({behavior:'smooth',block:'start'});
+  nav.appendChild(b);
+});
+function chips(){
+  saveNow();
+  META.forEach((m,si)=>{
+    const [d,t]=answeredIn(si);
+    const el=document.getElementById('chip'+si); if(el)el.textContent=d+'/'+t;
+    nav.children[si].classList.toggle('done',d===t);
+  });
+}
+chips();
+
+function showModal(title,text,showAny){
+  document.getElementById('mtitle').textContent=title;
+  document.getElementById('mtext').textContent=text;
+  document.getElementById('many').style.display=showAny?'':'none';
+  document.getElementById('overlay').classList.add('on');
+}
+document.getElementById('mgo').onclick=()=>document.getElementById('overlay').classList.remove('on');
+document.getElementById('many').onclick=()=>{
+  document.getElementById('overlay').classList.remove('on');
+  if(confirmStep){confirmStep=false;doSubmit();}else{askConfirm();}
+};
+let studentName='', sending=false, fails=0, confirmStep=false;
+if(!PASSWORD)document.getElementById('gpass').style.display='none';
+function startTest(){
+  if(document.getElementById('gstart').disabled)return;
+  const nm=document.getElementById('gname').value.trim(), pw=document.getElementById('gpass').value, er=document.getElementById('gerr');
+  if(nm.split(/\s+/).filter(Boolean).length<2){er.textContent='Type your first and last name.';return;}
+  if(PASSWORD&&tidy(pw)!==tidy(PASSWORD)){er.textContent='That password is not right. Ask Mr. Murray.';return;}
+  studentName=nm; const ni=document.getElementById('nameinput'); ni.value=nm; ni.readOnly=true;
+  document.getElementById('gate').classList.remove('on');
+  started=true;
+  setupHonors();
+  if(restoreSave()){chips();showModal('Welcome back','The answers you had already entered on this device were put back. Check them before you turn it in.',false);}
+}
+document.getElementById('gstart').onclick=startTest;
+document.getElementById('gpass').addEventListener('keydown',e=>{if(e.key==='Enter')startTest();});
+document.getElementById('gname').addEventListener('keydown',e=>{if(e.key==='Enter'&&!PASSWORD)startTest();});
+
+/* before anyone starts, ask the gradebook whether it has this test and whether the two copies agree */
+const NQ=66, KEYVER=1;
+let connTries=0;
+/* a request that gives up instead of hanging forever */
+function fetchT(url,opts,ms){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),ms);
+  return fetch(url,Object.assign({signal:c.signal},opts||{})).finally(()=>clearTimeout(t));
+}
+function connMsg(cls,text){const g=document.getElementById('gconn');g.className=cls;g.textContent=text;return g;}
+function connButton(g,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;g.appendChild(document.createElement('br'));g.appendChild(b);}
+function checkConn(){
+  const gs=document.getElementById('gstart');
+  if(LOCAL){gs.disabled=false;connMsg('','');return;}
+  if(APPS_SCRIPT_URL.indexOf('https://script.google.com/')!==0){connMsg('bad','This copy is not connected to a gradebook yet. Mr. Murray: paste your web app address into this file.');return;}
+  connMsg('','Checking the gradebook… this can take a few seconds.'); connTries++;
+  fetchT(APPS_SCRIPT_URL+'?quizId='+encodeURIComponent(QUIZ_ID)+'&questions='+NQ+'&total='+TOTAL+'&v='+KEYVER,null,10000)
+  .then(r=>r.json())
+  .then(res=>{
+    if(res&&res.ok&&res.version===KEYVER){gs.disabled=false;connMsg('good','Connected to the gradebook ✓');}
+    else if(res&&res.ok)connMsg('bad','The gradebook has an older answer key than this page. Mr. Murray: paste the updated script and deploy a New version.');
+    else connMsg('bad',((res&&res.message)||'The gradebook did not answer correctly.')+' Tell Mr. Murray.');
+  })
+  .catch(()=>{
+    const g=connMsg('bad','The gradebook did not answer within 10 seconds.');
+    connButton(g,'Check again',checkConn);
+    connButton(g,'Start anyway',()=>{gs.disabled=false;connMsg('','Not checked. Your answers will be sent when you turn it in.');});
+  });
+}
+checkConn();
+
+function collect(){
+  const ans={};
+  SECTIONS.forEach((sec,si)=>sec.items.forEach((it,ii)=>{
+    const k=si+'_'+ii;
+    if(it.t==='match'){it.q.forEach((qid,ti)=>{if(placed[k+'|'+ti]!==undefined)ans[qid]=placed[k+'|'+ti];});}
+    else if(it.t==='num'){const v=readNumber(typed[k]||'');if(v!==null)ans[it.q]=String(parseFloat(v.toPrecision(6)));}
+    else if(it.t==='tf'){if(pick[k]!==undefined)ans[it.q]=pick[k]?'T':'F';}
+    else{if(pick[k]!==undefined)ans[it.q]=pick[k];}
+  }));
+  return ans;
+}
+function askConfirm(){
+  confirmStep=true;
+  showModal('Turn it in?','You get one try. Once you turn it in you cannot change your answers.',true);
+}
+document.getElementById('gradebtn').onclick=()=>{
+  if(graded||sending)return;
+  confirmStep=false;
+  let miss=0; META.forEach((m,si)=>{const[d,t]=answeredIn(si);miss+=t-d;});
+  const noEssay=honors&&ESSAY_POINTS>0&&essayText()==='';
+  if(miss>0||noEssay){
+    const parts=[];
+    if(miss>0)parts.push('You have '+miss+' unanswered '+(miss===1?'question':'questions'));
+    if(noEssay)parts.push(miss>0?'your honors essay is blank':'Your honors essay is blank');
+    showModal('Still blank',parts.join(' and ')+'. Go back, or turn it in as it stands.',true);return;
+  }
+  askConfirm();
+};
+function doSubmit(){
+  if(graded||sending)return;
+  if(LOCAL){finish(gradeLocal());return;}
+  sending=true;
+  const btn=document.getElementById('gradebtn'); btn.textContent='Sending…'; btn.disabled=true;
+  fetchT(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({name:studentName,quizId:QUIZ_ID,quizName:QUIZ_NAME,answers:collect(),honors:honors,essay:honors?essayText():''})},45000)
+  .then(r=>r.json())
+  .then(res=>{if(res&&res.ok)finish(res);else fail((res&&res.message)||'The grading sheet did not accept it.');})
+  .catch(()=>fail('The gradebook did not answer.'));
+}
+function fail(msg){
+  sending=false; fails++;
+  const btn=document.getElementById('gradebtn'); btn.textContent='TURN IN'; btn.disabled=false;
+  showModal('Not sent yet',msg+' Your answers are still here. '+(fails>1?'Raise your hand and show Mr. Murray this message.':'Press TURN IN to try again.'),false);
+}
+function say(id,good,html){
+  const el=document.getElementById(id); if(!el)return;
+  el.className='reveal on '+(good?'good':'bad'); el.innerHTML=html;
+}
+function finish(res){
+  clearSave(); graded=true; sending=false;
+  const MARKS=SHOW_RESULTS==='all';
+  const et=document.getElementById('essay'); if(et)et.disabled=true;
+  const ep=document.getElementById('eqpanel'); if(ep)ep.classList.remove('on');
+  const right={}; (res.breakdown||[]).forEach(b=>{right[b.qid]=!!b.correct;});
+  const rows=[];
+  SECTIONS.forEach((sec,si)=>{
+    let sgot=0,stot=0;
+    sec.items.forEach((it,ii)=>{
+      const k=si+'_'+ii, card=document.getElementById('q'+k);
+      if(it.t==='match'){
+        let r=0;
+        it.q.forEach((qid,ti)=>{
+          stot++; const ok=right[qid]===true; if(ok){r++;sgot++;}
+          if(MARKS){
+            const slot=document.getElementById('slot'+k+'_'+ti), tile=slot?slot.querySelector('.tile'):null;
+            if(tile)tile.classList.add(ok?'ok':'bad');
+            say('rv'+k+'_'+ti,ok,ok?'Correct':'Not correct');
+          }
+        });
+        if(MARKS)card.classList.add(r===it.q.length?'ok':(r===0?'no':'part'));
+        return;
+      }
+      const P=it.p||1, ok=right[it.q]===true; stot+=P; if(ok)sgot+=P;
+      if(it.t==='num'){const inp=document.getElementById('in'+k); if(inp)inp.disabled=true;}
+      if(MARKS){
+        if(it.t!=='num'){const ch=document.getElementById('o'+k+'_'+pick[k]); if(ch)ch.classList.add(ok?'ok':'no');}
+        card.classList.add(ok?'ok':'no'); say('rv'+k,ok,ok?'Correct':'Not correct');
+      }
+    });
+    rows.push([sec.name,sgot,stot]);
+  });
+  const stamp=studentName+' · '+new Date().toLocaleString();
+  const sc=document.getElementById('scorecard');
+  const isHon=honors&&ESSAY_POINTS>0;
+  const honTail=' Your final grade will be out of '+(res.total+ESSAY_POINTS)+', so your final percent may be higher or lower than the one shown here.';
+  const hon=!isHon?'':(LOCAL
+    ? '<p class="honnote">Honors: your essay is worth up to '+ESSAY_POINTS+' more points, and Mr. Murray still has to grade it. It has not been sent anywhere, so print or save this page before you close it.'+honTail+'</p>'
+      +'<div class="essayback"><b>Your essay</b><div id="essayprint"></div></div>'
+    : '<p class="honnote">Honors: your essay is worth up to '+ESSAY_POINTS+' more points, and Mr. Murray still has to grade it.'+honTail+'</p>');
+  const sentLine=LOCAL?'<p class="sent">Not sent anywhere. Show this screen to Mr. Murray.</p><p><button type="button" id="printbtn">Print or save as PDF</button></p>':'<p class="sent">Recorded in Mr. Murray’s gradebook ✓</p>';
+  sc.innerHTML=SHOW_RESULTS!=='none'
+    ? '<div class="big">'+res.score+' / '+res.total+'</div><div class="pct">'+res.percent+'%'+(isHon?' before the essay':'')+' · '+stamp+'</div>'
+      +'<table><tr><th>Part</th><th>Score</th></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+' / '+r[2]+'</td></tr>').join('')+'</table>'
+      +hon+sentLine
+    : '<div class="big">Turned in ✓</div><div class="pct">'+stamp+'</div>'+(isHon?'<p class="honnote">Honors: your essay was sent too. Mr. Murray still has to grade it.</p>':'')+'<p class="sent">Your answers were recorded. Mr. Murray has your score.</p>';
+  sc.classList.add('on');
+  const epr=document.getElementById('essayprint'); if(epr)epr.textContent=essayText()||'(no essay was typed)';
+  const pb=document.getElementById('printbtn'); if(pb)pb.onclick=()=>window.print();
+  document.querySelectorAll('.opt,.tile').forEach(o=>o.disabled=true);
+  const bar=document.getElementById('gradebar');
+  bar.classList.add('locked'); bar.innerHTML='Turned in and locked — scroll up';
+  sc.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script></body></html>
